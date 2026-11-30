@@ -5,6 +5,8 @@
 }
 
 
+
+
 @font-face {
   font-family: 'SF Pro Display';
   src: url('assets/SFPRODISPLAYREGULAR.OTF') format('opentype');
@@ -21,8 +23,11 @@ body{
 
 
 .title{
-    
+    display: flex;
     margin-top: 60px;
+    align-items: center;
+    justify-content: center;
+    
 }
 
 .title h1{
@@ -31,31 +36,26 @@ body{
 }
 
 
-.products{
-    
-    flex:1;
+
+
+.products {
     display: flex;
-    min-width: 0;       
-    overflow-y: auto;
-    height:fit-content;
     flex-direction: row;
-    align-items: center;
-    
+    flex-wrap: wrap;        /* KLUCZOWE: pozwala produktom spadać do nowej linii */
+    justify-content: center;/* wyśrodkowuje kafelki w rzędzie */
+    gap: 40px;              /* równe odstępy w pionie i poziomie */
+    padding: 30px 40px;
 }
 
-.product{
-    
-    margin-top: 30px;
+.product {
     height: 400px;
     width: 400px;
     background-color: rgb(243, 243, 243);
-    margin-left: 80px;
     border-radius: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-   
-
+    /* usuń margin-left: 80px i margin-top: 30px, bo zastępuje je gap i padding */
 }
 
 .product h1{
