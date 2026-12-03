@@ -38,14 +38,14 @@
         <div class="config">
             <div class="group" data-group="size">
                 <h1>Chose your size</h1>
-                <button data-value="Mini">Mini</button>
-                <button data-value="Normal">Normal</button>
-                <button data-value="HALF®">HALF®</button>
+                <button data-value="Mini" data-price="70">Mini</button>
+                <button data-value="Normal" data-price="120">Normal</button>
+                <button data-value="HALF®" data-price="60">HALF®</button>
 
             </div>
             <div class="group" data-group="sliced">
                 <h1>Sliced?</h1>
-                <button data-value="Sliced">Yes</button>
+                <button data-value="Sliced" data-price="5">Yes</button>
                 <button data-value="">No</button>
             </div>
             <div class="group" data-group="bread-care">
@@ -54,7 +54,7 @@
                     <img src="assets/slice.png" width="60" height="40">
 
                 </div>
-                <button data-value="BreadCare®" class="bread-care-button">
+                <button data-value="BreadCare®" class="bread-care-button" data-price="20">
                     <div class="bread-care">
                         <a>BreadCare®</a>
                         <img src="assets/slice.png" width="40" height="25">
@@ -69,7 +69,20 @@
         </div>
 
     </div>
-    <p class="summary">uBread®</p> 
+    <div class="summary-div">
+        <div class="summary-image">
+            <h1>Your fresh loaf of uBread®</h1>
+            <img src="assets/bread.webp" height="350" width="350">
+        </div>
+        <div class="summary-price">
+            <a class="summary">uBread®</a> 
+            <span class="price">$0.00</span>
+            <button class="add-btn" disabled>Add to Bag</button>
+
+        </div>
+    </div>
+    
+    
     
     
 </body>

@@ -1,5 +1,7 @@
- const summaryEl = document.querySelector('.summary');
-  const baseText = summaryEl.textContent;   // zapamiętany oryginał: "chleb"
+  const summaryEl = document.querySelector('.summary');
+  const priceEl = document.querySelector('.price');
+  const addBtn = document.querySelector('.add-btn');
+  const baseText = summaryEl.textContent;   // "chleb"
 
   document.querySelectorAll('.group').forEach(group => {
     group.addEventListener('click', e => {
@@ -14,10 +16,20 @@
   });
 
   function updateSummary() {
-    const extras = [...document.querySelectorAll('.group .active')]
-      .map(b => b.dataset.value)
-      .filter(v => v);
+    const active = [...document.querySelectorAll('.group .active')];
 
-    // baza + dopisane opcje, np. "chleb średni krojony"
+    const extras = active.map(b => b.dataset.value).filter(v => v);
     summaryEl.textContent = [baseText, ...extras].join(' ');
+
+    const total = active.reduce((sum, b) => sum + (parseFloat(b.dataset.price) || 0), 0);
+    priceEl.textContent = '$' + total.toFixed(2);
+
+    // przycisk aktywny tylko, gdy KAŻDA grupa ma zaznaczoną opcję
+    const allSelected = [...document.querySelectorAll('.group')]
+      .every(g => g.querySelector('.active'));
+    addBtn.disabled = !allSelected;
   }
+
+  addBtn.addEventListener('click', () => {
+    alert('Dodano: ' + summaryEl.textContent + ' za ' + priceEl.textContent);
+  });
