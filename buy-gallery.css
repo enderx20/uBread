@@ -1,0 +1,33 @@
+.images {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.arrow{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 5px;
+    user-select: none;
+    z-index: 10; 
+    transition: background-color 0.2s;
+}
+
+.left { left: 10px; }
+.right { right: 10px; }
+
+.image-view {
+    display: block; 
+    position: relative;
+    overflow: hidden;
+    width: 768px;
+    flex-shrink: 0;
+    margin: auto;
+}
+

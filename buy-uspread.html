@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy uSpread®</title>
+    <link rel="stylesheet" href="buy-page.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="buy-gallery.css">
+</head>
+<body>
+     <section class="nav-bar">
+        <nav class="nav">
+            <a class="nav-a" href="index.html">Home</a>
+            <div class="shop-dropdown">
+                <a class="nav-a" href="shop.html">Shop</a>
+                <div class="shop-dropdown-content">
+                    <a href="shop.html#buy-uBread">uBread®</a>
+                    <a href="shop.html#buy-uSpread">uSpread®</a>
+                    <a href="shop.html#buy-uCheese">uCheese®</a> 
+                    <a href="shop.html#buy-uSlice">uSlice®</a>
+                </div>
+            </div>
+            <a class="nav-a">uBread®</a>
+            <a class="nav-a">uSpread®</a>
+            <a class="nav-a">uCheese®</a>
+            <a class="nav-a">uSlice®</a>
+        </nav>
+    </section>
+    <div class="title">
+        <h1>uSpread®</h1>
+        <a>uSpread® is a dedicated lineup of spreads by uBread®, crafted specifically to pair with our signature sourdough bread. Featuring classic butter, salted butter, and smooth cream cheese, these simple, high-quality essentials are designed to elevate the rich, tangy flavor of artisanal sourdough without overpowering it.</a>
+    </div>
+    <div class="content">
+        <div class="image-view">
+            <div class="images" id="gallery">
+                <img src="assets/butter-sandwich.png" width="768" height="325" class="sandwich slide" >
+                <img src="assets/butter-salted.png" width="768" height="325" class="sandwich slide" >
+                <img src="assets/cream-cheese.png" width="768" height="325" class="sandwich slide" >
+                
+            </div>
+        <button class="arrow left" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="arrow right" onclick="changeSlide(1)">&#10095;</button>
+            
+        </div>
+        <div class="config">
+            <div class="group" data-group="spread">
+                <h1>Choose your Spread</h1>
+                <button data-value="Butter" data-price="10">Butter</button>
+                <button data-value="Salted Butter" data-price="15">Salted butter</button>
+                <button data-value="Cream cheese" data-price="20">Cream cheese</button>
+            </div>
+            <div class="group" data-group="size">
+                <h1>Choose your Size</h1>
+                <button data-value="Mini" data-price="0">Mini (250g)</button>
+                <button data-value="Normal" data-price="5">Normal (500g)</button>
+                <button data-value="Large" data-price="10">Large (750g)</button>
+            </div>
+            <div class="group" data-group="package">
+                <h1>Want Wood Crafted Packaging?</h1>
+                <button data-value="Wood Crafted Packaging" data-price="15">Yes</button>
+                <button data-value="" data-price="0">No</button>
+            </div>
+            
+            
+        </div>
+    </div>
+    <div class="summary-div">
+        <div class="summary-image">
+            <h1>Your creamy uSpread®</h1>
+            <img src="assets/butter-sandwich.png" height="162,5" width="384">
+        </div>
+        <div class="summary-price">
+            <a class="summary">uSpread®</a>
+            <span class="price">$0.00</span>
+            <button class="add-btn" disabled>Add to Bag</button>
+        </div>
+    </div>
+  
+</body>
+<script src="buy-page.js"></script>
+<script src="buy-gallery.js"></script>
+</html>
