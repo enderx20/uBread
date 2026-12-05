@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="buy-page.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="buy-gallery.css">
+</head>
+<body>
+    <section class="nav-bar">
+        <nav class="nav">
+            <a class="nav-a" href="index.html">Home</a>
+            <div class="shop-dropdown">
+                <a class="nav-a" href="shop.html">Shop</a>
+                <div class="shop-dropdown-content">
+                    <a href="shop.html#buy-uBread">uBread®</a>
+                    <a href="shop.html#buy-uSpread">uSpread®</a>
+                    <a href="shop.html#buy-uCheese">uCheese®</a> 
+                    <a href="shop.html#buy-uSlice">uSlice®</a>
+                </div>
+            </div>
+            <a class="nav-a">uBread®</a>
+            <a class="nav-a">uSpread®</a>
+            <a class="nav-a">uCheese®</a>
+            <a class="nav-a">uSlice®</a>
+        </nav>
+    </section>
+    <div class="title">
+        <h1>uCheese®</h1>
+        <a>uCheese® is a curated selection of artisanal cheeses by uBread®, designed to pair seamlessly with their signature sourdough. The lineup features a balanced signature cheese blend, nutty Swiss, sharp aged Parmesan, and creamy goat cheese, offering a versatile range of rich flavors and textures made to elevate any slice.</a>
+    </div>
+    <div class="content">
+        <div class="image-view">
+            <div class="images" id="gallery">
+                <img src="assets/gouda.png" width="768" height="325" class="sandwich slide">
+                <img src="assets/swiss.png" width="768" height="325" class="sandwich slide">
+                <img src="assets/parmesan.png" width="768" height="325" class="sandwich slide">
+                <img src="assets/goat.png" width="768" height="325" class="sandwich slide">
+            </div>
+            <button class="arrow left" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="arrow right" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+        <div class="config">
+            <div class="group" data-group="cheese">
+                <h1>Choose your cheese</h1>
+                <button data-value="Original" data-price="15" data-image="assets/gouda.png" data-num="1">Original</button>
+                <button data-value="Swiss" data-price="20" data-image="assets/swiss.png" data-num="2">Swiss</button>
+                <button data-value="Parmesan" data-price="25" data-image="assets/parmesan.png" data-num="3">Parmesan</button>
+                <button data-value="Goat" data-price="30" data-image="assets/goat.png" data-num="4">Goat</button>
+            </div>
+            <div class="group" data-group="size">
+                <h1>Choose your Size</h1>
+                <button data-value="Mini" data-price="0">Mini (5 slices)</button>
+                <button data-value="Normal" data-price="5">Normal (10 slices)</button>
+                <button data-value="Large" data-price="10">Large (15 slices)</button>
+            </div>
+            <div class="group" data-group="lactose">
+                <h1>Want it lactose free?</h1>
+                <button data-value="Lactose Free" data-price="10">Yes</button>
+                <button data-value="" data-price="0">No</button>
+            </div>
+        </div>
+        
+    </div>
+    <div class="summary-div">
+        <div class="summary-image">
+            <h1>Your delightful uCheese®</h1>
+            <img src="assets/gouda.png" height="162,5" width="384" class="preview">
+        </div>
+        <div class="summary-price">
+            <a class="summary">uCheese®</a>
+            <span class="price">$0.00</span>
+            <button class="add-btn" disabled>Add to Bag</button>
+        </div>
+    </div>
+    
+</body>
+<script src="buy-page.js"></script>
+<script src="buy-gallery.js"></script>
+</html>

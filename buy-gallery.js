@@ -3,10 +3,16 @@ const track = document.getElementById('gallery');
 const slides = document.querySelectorAll('.slide');
 const totalSlides = slides.length;
 
-function changeSlide(direction) {
-    currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+// przejście na konkretny slajd (index od 0)
+function goToSlide(index) {
+    if (index < 0 || index >= totalSlides) return;   // ignoruje błędny numer
+    currentIndex = index;
 
-    // Pobierz dokładną pozycję X docelowego slajdu względem początku taśmy
     const targetOffset = slides[currentIndex].offsetLeft;
     track.style.transform = `translateX(-${targetOffset}px)`;
+}
+
+// strzałki: poprzedni / następny
+function changeSlide(direction) {
+    goToSlide((currentIndex + direction + totalSlides) % totalSlides);
 }
