@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy uSlice®</title>
+    <link rel="stylesheet" href="buy-page.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="buy-gallery.css">
+</head>
+<body>
+    <section class="nav-bar">
+        <nav class="nav">
+            <a class="nav-a" href="index.html">Home</a>
+            <div class="shop-dropdown">
+                <a class="nav-a" href="shop.html">Shop</a>
+                <div class="shop-dropdown-content">
+                    <a href="shop.html#buy-uBread">uBread®</a>
+                    <a href="shop.html#buy-uSpread">uSpread®</a>
+                    <a href="shop.html#buy-uCheese">uCheese®</a> 
+                    <a href="shop.html#buy-uSlice">uSlice®</a>
+                </div>
+            </div>
+            <a class="nav-a">uBread®</a>
+            <a class="nav-a">uSpread®</a>
+            <a class="nav-a">uCheese®</a>
+            <a class="nav-a">uSlice®</a>
+        </nav>
+    </section>
+    <div class="title">
+        <h1>uSlice®</h1>
+        <a>uSlice is a curated lineup of ready-to-eat open-faced sandwiches crafted on signature uBread sourdough, pairing artisanal slices with premium toppings from the uSpread and uCheese collections. The menu includes the pure Original sourdough slice, fresh Chives & Butter, classic SWISS with salted uButter, indulgent Cheese combo with cream cheese and shaved parmesan, and luxurious Cream Cheese & Caviar, offering effortless, elevated bites for any craving.</a>
+    </div>
+    <div class="content">
+        <div class="image-view">
+            <div class="images"id="gallery">
+                <img src="assets/chives-butter.png" class="sandwich slide">
+                <img src="assets/caviar-cheese.png" class="sandwich slide">
+                <img src="assets/slice.png" class="sandiwch slide">
+                <img src="assets/swiss.png" class="sandiwch slide">
+                <img src="assets/cheese-combo.png" class="sandiwch slide">
+            </div>
+            <button class="arrow left" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="arrow right" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+        <div class="config">
+            <div class="group" data-group="slice">
+                <h1>Choose your Slice</h1>
+                <button data-value="Chives & Butter" data-price="10" data-image="assets/chives-butter.png" data-num="1">Chives & Butter</button>
+                <button data-value="Cream cheese & Caviar" data-price="25" data-image="assets/caviar-cheese.png" data-num="2">Cream cheese & Caviar</button>
+                <button data-value="Original" data-price="5" data-image="assets/slice.png" data-num="3">Original</button>
+                <button data-value="SWISS" data-price="15" data-image="assets/swiss.png" data-num="4">SWISS</button>
+                <button daata-value="Cheese combo" data-price="10" data-image="assets/cheese-combo.png" data-num="5">Cheese combo</button>
+            </div>
+            <div class="group" data-group="gluten">
+                <h1>Want it Gluten Free?</h1>
+                <button data-value="Gluten Free" data-price="10">Yes</button>
+                <button data-value="" data-price="0">No</button>
+            </div>
+             <div class="group" data-group="bread-care">
+                <div class="bread-care">
+                    <h1>BreadCare®</h1>
+                    <img src="assets/slice.png" width="60" height="40">
+
+                </div>
+                <button data-value="BreadCare®" class="bread-care-button" data-price="10">
+                    <div class="bread-care">
+                        <a>BreadCare®</a>
+                        <img src="assets/slice.png" width="40" height="25">
+                        
+
+                    </div>
+                    <a class="bread-care-price">10$ per bread</a>
+                    <a>If a slice goes bad before its best-by date, we replace it with a fresh one</a>
+                </button>
+                <button data-value="">No BreadCare®</button>
+            </div>
+            
+        </div>
+    </div>
+    <div class="summary-div">
+        <div class="summary-image">
+            <h1>Your perfect uSlice®</h1>
+            <img src="assets/chives-butter.png" height="162,5" width="384" class="preview">
+        </div>
+        <div class="summary-price">
+            <a class="summary">uSlice®</a>
+            <span class="price">$0.00</span>
+            <button class="add-btn" disabled>Add to Bag</button>
+        </div>
+
+    </div>
+    
+</body>
+<script src="buy-page.js"></script>
+<script src="buy-gallery.js"></script>
+</html>
