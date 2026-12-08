@@ -176,3 +176,30 @@ body {
     margin-right: 200px;
 }
 
+.box-item {
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    margin-bottom: 8px; 
+}
+
+.box-name {
+    min-width: 120px; 
+}
+.box-item button{
+    width: 32px; 
+    height: 32px;
+    display: flex;
+    align-items: center;
+}
+
+.box-item button:disabled {
+  background-color: rgba(0, 0, 0, 0.466);
+  cursor: not-allowed;
+}
+
+.count {
+    min-width: 24px; 
+    text-align: center; 
+}
+

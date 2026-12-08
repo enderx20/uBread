@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>uSlice® box</title>
+    <link rel="stylesheet" href="buy-page.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="buy-gallery.css">
+</head>
+<body>
+     <section class="nav-bar">
+        <nav class="nav">
+            <a class="nav-a" href="index.html">Home</a>
+            <div class="shop-dropdown">
+                <a class="nav-a" href="shop.html">Shop</a>
+                <div class="shop-dropdown-content">
+                    <a href="shop.html#buy-uBread">uBread®</a>
+                    <a href="shop.html#buy-uSpread">uSpread®</a>
+                    <a href="shop.html#buy-uCheese">uCheese®</a> 
+                    <a href="shop.html#buy-uSlice">uSlice®</a>
+                    <a href="shop.html#boxes">Custom boxes</a>
+                </div>
+            </div>
+            <a class="nav-a">uBread®</a>
+            <a class="nav-a">uSpread®</a>
+            <a class="nav-a">uCheese®</a>
+            <a class="nav-a">uSlice®</a>
+        </nav>
+    </section>
+    <div class="title">
+        <h1>uSlice® Box</h1>
+        <a>The uSlice Box is a customizable curated box by uBread that lets you handpick your favorite open-faced sandwiches from the uSlice lineup. Whether you want to stick to your go-to classics or mix and match options like Original, Chives & Butter, SWISS, Cheese combo, and Cream Cheese & Caviar, it offers a tailored, effortless way to enjoy artisanal sourdough creations for sharing, gifting, or solo indulgence.</a>
+    </div>
+    <div class="content">
+        <div class="image-view">
+            <div class="images" id="gallery">
+                <img src="assets/uslice-box.png" class="sandwich slide">
+                <img src="assets/chives-butter.png" class="sandiwch slide">
+                <img src="assets/caviar-cheese.png" class="sandwich slide">
+                <img src="assets/slice.png" class="sandwich slide">
+                <img src="assets/swiss.png" class="sandwich slide">
+                <img src="assets/cheese-combo.png" class="sandwich slide">
+            </div>
+            <button class="arrow left" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="arrow right" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+        <div class="config">
+            <div class="group" data-group="size">
+                <h1>Choose your size</h1>
+                <button data-value="Mini" data-price="35" data-amount="3">Mini (3 sandwiches)</button>
+                <button data-value="Normal" data-price="55" data-amount="5">Normal (5 sandwiches)</button>
+                <button data-value="Large" data-price="95" data-amount="8">Large (8 sandwiches)</button>
+            </div>
+            <div class="group" id="box">
+                <h1>Choose your sandwiches</h1>
+                <div class="box-item" data-value="Chives & Butter"  data-num="2">
+                    <span class="box-name">Chives & Butter</span>
+                    <button class="minus">−</button>
+                    <span class="count">0</span>
+                    <button class="plus">+</button>
+                </div>
+                <div class="box-item" data-value="Cream cheese & Caviar" data-num="3">
+                    <span class="box-name">Cream cheese & Caviar</span>
+                    <button class="minus">−</button>
+                    <span class="count">0</span>
+                    <button class="plus">+</button>
+                </div>
+                <div class="box-item" data-value="Original" data-num="4">
+                    <span class="box-name">Original</span>
+                    <button class="minus">−</button>
+                    <span class="count">0</span>
+                    <button class="plus">+</button>
+                </div>
+                <div class="box-item" data-value="SWISS" data-num="4">
+                    <span class="box-name">SWISS</span>
+                    <button class="minus">−</button>
+                    <span class="count">0</span>
+                    <button class="plus">+</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+     <div class="summary-div">
+        <div class="summary-image">
+            <h1>Your uSlice® Box</h1>
+            <img src="assets/uslice-box.png" height="189" width="336" class="preview">
+        </div>
+        <div class="summary-price">
+            <a class="summary">uSlice® Box</a>
+            <span class="price">$0.00</span>
+            <button class="add-btn" disabled>Add to Bag</button>
+        </div>
+
+    </div>
+    
+</body>
+<script src="buy-page.js"></script>
+<script src="buy-gallery.js"></script>
+</html>
