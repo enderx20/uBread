@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bread & Spread</title>
+    <link rel="stylesheet" href="buy-page.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="buy-gallery.css">
+</head>
+<body>
+    <section class="nav-bar">
+        <nav class="nav">
+            <a class="nav-a" href="index.html">Home</a>
+            <div class="shop-dropdown">
+                <a class="nav-a" href="shop.html">Shop</a>
+                <div class="shop-dropdown-content">
+                    <a href="shop.html#buy-uBread">uBread®</a>
+                    <a href="shop.html#buy-uSpread">uSpread®</a>
+                    <a href="shop.html#buy-uCheese">uCheese®</a> 
+                    <a href="shop.html#buy-uSlice">uSlice®</a>
+                    <a href="shop.html#boxes">Custom boxes</a>
+                </div>
+            </div>
+            <a class="nav-a">uBread®</a>
+            <a class="nav-a">uSpread®</a>
+            <a class="nav-a">uCheese®</a>
+            <a class="nav-a">uSlice®</a>
+        </nav>
+    </section>
+    <div class="title">
+        <h1>Bread & Spread</h1>
+        <a>The Bread & Spread bundle brings together uBread's signature sourdough and your choice of one essential topping from the uSpread lineup. You can pair your loaf with classic butter, rich salted butter, or smooth cream cheese, delivering the ultimate foundational duo for an effortless, artisanal experience at home.</a>
+    </div>
+    <div class="content">
+        <div class="image-view">
+            <div class="images" id="gallery">
+                <img src="assets/spread.png" class="sandwich slide">
+                <img src="assets/bread.webp" class="sandwich slide">
+                <img src="assets/butter-sandwich.png" class="sandwich slide">
+                <img src="assets/butter-salted.png" class="sandwich slide">
+                <img src="assets/cream-cheese.png" class="sandwich slide">
+            </div>
+            <button class="arrow left" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="arrow right" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+        <div class="config">
+            <div class="group" data-group="bread">
+                <h1>Choose your uBread®</h1>
+                <button data-value="" data-price="130" data-num="2">Original</button>
+                <button data-value="Gluten Free" data-price="140" data-num="2">Gluten Free</button>
+            </div>
+            <div class="group" data-group="spread">
+                <h1>Choose your uSpread®</h1>
+                <button data-value="Butter" data-price="0" data-num="3">Butter</button>
+                <button data-value="Salted Butter" data-price="0" data-num="4">Salted Butter</button>
+                <button data-value="Cream Cheese" data-price="0" data-num="5">Cream Cheese</button>
+            </div>
+             <div class="group" data-group="bread-care">
+                <div class="bread-care">
+                    <h1>BreadCare®</h1>
+                    <img src="assets/slice.png" width="60" height="40">
+
+                </div>
+                <button data-value="BreadCare®" class="bread-care-button" data-price="20">
+                    <div class="bread-care">
+                        <a>BreadCare®</a>
+                        <img src="assets/slice.png" width="40" height="25">
+                        
+
+                    </div>
+                    <a class="bread-care-price">20$ per box</a>
+                    <a>If a slice goes bad before its best-by date, we replace it with a fresh one</a>
+                </button>
+                <button data-value="">No BreadCare®</button>
+            </div>
+        </div>
+    </div>
+    <div class="summary-div">
+        <div class="summary-image">
+            <h1>Your Fresh Bread & Spread</h1>
+            <img src="assets/spread.png" height="189" width="336" class="preview">
+        </div>
+        <div class="summary-price">
+            <a class="summary">Bread & Spread</a>
+            <span class="price">$0.00</span>
+            <button class="add-btn" disabled>Add to Bag</button>
+        </div>
+
+    </div>
+   
+    
+</body>
+<script src="buy-page.js"></script>
+<script src="buy-gallery.js"></script>
+</html>

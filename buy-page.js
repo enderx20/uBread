@@ -2,7 +2,8 @@ const summaryEl = document.querySelector('.summary');
 const priceEl = document.querySelector('.price');
 const addBtn = document.querySelector('.add-btn');
 const imageEl = document.querySelector('.preview');   // może być null
-const boxEl = document.getElementById('box');          // może być null
+const boxEl = document.getElementById('box');   
+const boxListEl = document.querySelector('.box-list');   // może być null       // może być null
 
 const baseText = summaryEl.textContent;
 const baseImage = imageEl ? imageEl.getAttribute('src') : null;
@@ -90,6 +91,8 @@ function updateSummary() {
   const extras = active.map(b => b.dataset.value).filter(v => v);
   let text = [baseText, ...extras].join(' ');
 
+  
+
   let boxPrice = 0;
   if (boxEl) {
     const items = [...boxEl.querySelectorAll('.box-item')]
@@ -101,11 +104,18 @@ function updateSummary() {
       .filter(i => i.count > 0);
 
     boxPrice = items.reduce((sum, i) => sum + i.price * i.count, 0);
-    if (items.length) {
-      text += ' (' + items.map(i => `${i.count}x ${i.name}`).join(', ') + ')';
-    }
+
+  // lista punktowana
+  if (boxListEl) {
+    boxListEl.innerHTML = '';
+    items.forEach(i => {
+      const li = document.createElement('li');
+      li.textContent = `${i.count}x ${i.name}`;
+      boxListEl.appendChild(li);
+    });
   }
-  summaryEl.textContent = text;
+}
+summaryEl.textContent = text;
 
   // cena
   const total = active.reduce((sum, b) => sum + (parseFloat(b.dataset.price) || 0), 0) + boxPrice;
