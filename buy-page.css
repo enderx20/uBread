@@ -37,11 +37,7 @@ body {
 }
 
 /* Opcjonalnie: jeśli w HTML owiniesz ® w <sup>®</sup>, będzie wyglądać jak na oryginałach */
-.title h1 sup {
-    font-size: 0.45em;
-    vertical-align: super;
-    font-weight: 400;
-}
+
 
 .title a {
     max-width: 58ch;        /* Nieco krótsza linia ułatwia czytanie */
