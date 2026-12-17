@@ -1,79 +1,197 @@
 * {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 @font-face {
-   font-family: 'SF Pro Display';
-  src: url('assets/SFPRODISPLAYREGULAR.OTF') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-  
+    font-family: 'SF Pro Display';
+    src: url('assets/SFPRODISPLAYREGULAR.OTF') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'SF Pro Display', sans-serif;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh; /* Zamiast sztywnego height: 100vh */
+    color: #1d1d1f;
 }
 
-.title {
-    display: flex;
-    flex-direction: column;
-    margin-top: 50px;       
-    margin-left: 60px;      
-    gap: 12px;             
-}
-
-.title h1 {
-    font-size: 3.2rem;
-    font-weight: 600;       
-    letter-spacing: -0.025em; 
-    color: #1d1d1f;         
-    line-height: 1.1;
-}
-
-.content {
-    display: flex;
-    flex: 1;
-    width: 100%;
-    align-items: center; /* Wyśrodkowanie wszystkich kolumn w pionie */
-    padding: 0 60px;     /* Odstęp od krawędzi ekranu, równy marginesowi .title */
-    gap: 40px;           /* Odstęp między kolumnami */
-}
-
-/* Wspólne style dla lewej i prawej kolumny */
-.side-column {
-    flex: 1;             /* Każda kolumna zajmuje 1/3 szerokości */
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-/* Opcjonalne wyrównanie tekstu */
-.left-side {
-    text-align: left;
-}
-
-.right-side {
-    text-align: right; /* Lub 'left', jeśli wolisz standardowe wyrównanie */
-}
-
-.image-view { 
-    display: flex;
-    flex: 1;             /* Środkowa kolumna również zajmuje 1/3 szerokości */
-    align-items: center;
-    justify-content: center;
-    background-color: red;
-    width: 300px;   
-}
-
-/* Responsywność zdjęcia, żeby nie rozpychało układu na mniejszych ekranach */
-.image-view img {
+img {
+    display: block;
     max-width: 100%;
     height: auto;
 }
 
+/* ---------- EKRAN STARTOWY ---------- */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* --hero-offset (wysokość menu nad sekcją) ustawia learn-more.js */
+    min-height: calc(100vh - var(--hero-offset, 0px));
+    min-height: calc(100svh - var(--hero-offset, 0px));
+}
+
+.hero h1 {
+    font-size: 9rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color:black;
+    font-size: 1rem;
+    pointer-events: none; /* tylko napis, nie da się kliknąć */
+    user-select: none;
+}
+
+.scroll-arrow {
+    width: 12px;
+    height: 12px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    animation: arrow-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes arrow-bounce {
+    0%, 100% { transform: translateY(0) rotate(45deg); }
+    50%      { transform: translateY(12px) rotate(45deg); }
+}
+
+
+.card{
+    display: flex;
+    align-items: center;
+    gap:80px;
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 60px;
+}
+
+.card:nth-child(even){
+    flex-direction: row-reverse;
+}
+
+.card-image,.card-text{
+    flex:1;
+    min-width: 0;
+}
+
+.acrd-text h2{
+    margin-bottom: 16px;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.card-text p {
+    max-width: 45ch;
+    font-size:1.25rem;
+
+
+}
+
+
+.final{
+    height: 300vh;
+}
+
+
+.final-section{
+    position:sticky;
+    top:0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap:24px;
+    height: 100vh;
+    height: 100svh;
+    padding: 80px 24px 40px;
+    text-align: center;
+}
+
+.final-image{
+    width: auto;
+    max-height: 55vh;
+}
+
+.final-price {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.final-button{
+    color:inherit;
+    text-decoration: none;
+}
+
+.final-button button{
+    background-color: white;
+    border:1.5px solid black;
+    border-radius: 10px;
+    height: 30px;
+    width: 80px;
+    
+    cursor: pointer;
+}
+
+.final-button button:hover{
+    background-color: black;
+    color: white;
+}
+
+.js .card-image,
+.js .card-text,
+.js .final-image,
+.js .final-price,
+.js .final-button {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s, background 0.2s;
+}
+
+.js .card.show-image .card-image,
+.js .card.show-text .card-text,
+.js .final.show-image .final-image,
+.js .final.show-price .final-price,
+.js .final.show-button .final-button {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+
+@media(max-width: 768px) {
+    .card,
+    .card:nth-child(even) {
+        flex-direction: column;
+        justify-content: center;
+        gap:32px;
+        padding: 40px 24px;
+    }
+
+    .card-image,
+    .card-text{
+        flex:none;
+        width: 100%;
+    }
+}
