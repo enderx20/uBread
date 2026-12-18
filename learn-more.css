@@ -18,7 +18,7 @@ html {
 
 body {
     font-family: 'SF Pro Display', sans-serif;
-    color: #1d1d1f;
+    color: black;
 }
 
 img {
@@ -27,23 +27,38 @@ img {
     height: auto;
 }
 
-/* ---------- EKRAN STARTOWY ---------- */
+
 
 .hero {
     position: relative;
     display: flex;
+    isolation: isolate; 
     align-items: center;
     justify-content: center;
-    /* --hero-offset (wysokość menu nad sekcją) ustawia learn-more.js */
+    
     min-height: calc(100vh - var(--hero-offset, 0px));
     min-height: calc(100svh - var(--hero-offset, 0px));
+    
 }
 
 .hero h1 {
-    font-size: 9rem;
+    font-size: 7rem;
     font-weight: 600;
     letter-spacing: -0.04em;
     line-height: 1;
+    color:black;
+}
+
+
+.hero-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    width: auto;
+    max-width: calc(100% - 48px);
+    max-height: 65vh; 
 }
 
 .scroll-down {
@@ -55,9 +70,9 @@ img {
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    color:black;
+    color: black;
     font-size: 1rem;
-    pointer-events: none; /* tylko napis, nie da się kliknąć */
+    pointer-events: none; 
     user-select: none;
 }
 
@@ -77,25 +92,55 @@ img {
 
 
 .card{
+    height: 450vh; 
+    overflow-x: clip;
+}
+.final {
+    height: 300vh;
+}
+
+
+.card-stage,
+.final-stage {
+    position: sticky;
+    top: 0;
     display: flex;
     align-items: center;
-    gap:80px;
+    justify-content: center;
+    height: 100vh;
+    height: 100svh;
+}
+
+
+.card {
+    overflow-x: clip;
+}
+
+.card-stage {
+    gap: 80px;
     max-width: 1200px;
-    min-height: 100vh;
     margin: 0 auto;
     padding: 60px;
 }
 
-.card:nth-child(even){
+
+.card:nth-child(even) .card-stage {
     flex-direction: row-reverse;
 }
 
-.card-image,.card-text{
-    flex:1;
+.card-image,
+.card-text {
+    flex: 1;
     min-width: 0;
 }
 
-.acrd-text h2{
+.card-image img {
+    width: auto;
+    max-height: 75vh;
+    margin: 0 auto;
+}
+
+.card-text h2 {
     margin-bottom: 16px;
     font-size: 2rem;
     font-weight: 600;
@@ -103,65 +148,65 @@ img {
 
 .card-text p {
     max-width: 45ch;
-    font-size:1.25rem;
-
-
+    font-size: 1.25rem;
 }
 
 
-.final{
-    height: 300vh;
-}
 
-
-.final-section{
-    position:sticky;
-    top:0;
-    display: flex;
+.final-stage {
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap:24px;
-    height: 100vh;
-    height: 100svh;
+    gap: 24px;
     padding: 80px 24px 40px;
     text-align: center;
 }
 
-.final-image{
+.final-title{
+    font-size: 5.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.final-image {
     width: auto;
-    max-height: 55vh;
+    max-height: 45vh;
 }
 
 .final-price {
-    font-size: 2rem;
+    font-size: 2.2rem;
     font-weight: 600;
+    letter-spacing: -0.02em;
 }
 
-.final-button{
+.final-button {
     color:inherit;
     text-decoration: none;
+    
 }
 
 .final-button button{
     background-color: white;
     border:1.5px solid black;
-    border-radius: 10px;
+    border-radius: 8px;
     height: 30px;
     width: 80px;
-    
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
 }
 
-.final-button button:hover{
+.final-button button:hover {
     background-color: black;
-    color: white;
+    color:white;
 }
+
 
 .js .card-image,
 .js .card-text,
 .js .final-image,
 .js .final-price,
+.js .final-title,   
 .js .final-button {
     opacity: 0;
     visibility: hidden;
@@ -169,29 +214,49 @@ img {
     transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s, background 0.2s;
 }
 
-.js .card.show-image .card-image,
+
+.js .card-text {
+    transform: translateX(150px);
+}
+
+
+.js .card:nth-child(even) .card-text {
+    transform: translateX(-150px);
+}
+
+
+.js .show-image .card-image,
 .js .card.show-text .card-text,
-.js .final.show-image .final-image,
-.js .final.show-price .final-price,
-.js .final.show-button .final-button {
+.js .card.show-text:nth-child(even) .card-text,
+.js .show-image .final-image,
+.js .final.show-title .final-title,
+.js .show-price .final-price,
+.js .show-button .final-button {
     opacity: 1;
     visibility: visible;
     transform: none;
 }
 
 
-@media(max-width: 768px) {
-    .card,
-    .card:nth-child(even) {
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 4rem;
+    }
+
+    .card-stage,
+    .card:nth-child(even) .card-stage {
         flex-direction: column;
-        justify-content: center;
-        gap:32px;
+        gap: 32px;
         padding: 40px 24px;
     }
 
     .card-image,
-    .card-text{
-        flex:none;
+    .card-text {
+        flex: none;
         width: 100%;
+    }
+
+    .card-image img {
+        max-height: 50vh;
     }
 }

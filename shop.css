@@ -94,6 +94,11 @@ body{
 
 }
 
+.buttons{
+    display: flex;
+    gap:60px;
+}
+
 .mini-button{
     margin-top: 65px;
     
