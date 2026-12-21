@@ -17,48 +17,48 @@ body {
     font-family: 'SF Pro Display', sans-serif;
     display: flex;
     flex-direction: column;
-    min-height: 100vh; /* Zamiast sztywnego height: 100vh */
+    min-height: 100vh; 
 }
 
 .title {
     display: flex;
     flex-direction: column;
-    margin-top: 50px;       /* Więcej "oddechu" od górnej krawędzi */
-    margin-left: 60px;      /* Lepsze wyrównanie do reszty strony */
-    gap: 12px;              /* Czysty odstęp między nagłówkiem a opisem */
+    margin-top: 50px;       
+    margin-left: 60px;      
+    gap: 12px;              
 }
 
 .title h1 {
     font-size: 3.2rem;
-    font-weight: 600;       /* Mniej toporne niż domyślne bold (700) */
-    letter-spacing: -0.025em; /* Kluczowe w SF Pro: lekkie ścieśnienie dużych liter */
-    color: #1d1d1f;         /* Miękka czerń (zamiast ostrego #000) */
+    font-weight: 600;       
+    letter-spacing: -0.025em; 
+    color: #1d1d1f;         
     line-height: 1.1;
 }
 
-/* Opcjonalnie: jeśli w HTML owiniesz ® w <sup>®</sup>, będzie wyglądać jak na oryginałach */
+
 
 
 .title a {
-    max-width: 58ch;        /* Nieco krótsza linia ułatwia czytanie */
+    max-width: 58ch;        
     font-size: 1.05rem;
-    font-weight: 400;       /* Poprawka: w CSS nie ma font-weight: 50 (min. to 100) */
-    line-height: 1.5;       /* Większa interlinia daje lekkość */
-    color: #6e6e73;         /* Charakterystyczna szarość dla opisów */
+    font-weight: 400;       
+    line-height: 1.5;       
+    color: #6e6e73;         
     letter-spacing: -0.01em;
     text-decoration: none;
 }
 .content {
     display: flex;
-    flex: 1; /* Zajmuje całą wysokość pozostałą po sekcji .title */
+    flex: 1; 
     width: 100%;
 }
 
-.image-view { /* Poprawiona literówka */
+.image-view { 
     display: flex;
     flex: 1;
     align-items: center;
-    justify-content: center; /* Zajmuje całą pozostałą szerokość */
+    justify-content: center; 
     
 }
 
@@ -67,7 +67,7 @@ body {
     width: 550px;
     flex-shrink: 0;
     flex-direction: column;
-    gap: 45px; /* Blokuje szerokość na dokładnie 250px */
+    gap: 45px; 
     
 }
 
@@ -82,7 +82,7 @@ body {
 }
 
 .group button {
-    padding: 15px 20px; /* Zamiast 100px po bokach */
+    padding: 15px 20px; 
     width: 200px;
     display: flex;
     justify-content: center;
@@ -105,10 +105,10 @@ body {
 
 .bread-care-button {
     flex-direction: column;
-    align-items: flex-start; /* Wyrówna tekst i nagłówek do lewej */
+    align-items: flex-start; 
     text-align: left;
-    gap: 8px;                /* Odstęp między "BreadCare" a opisem */
-    width: 350px;            /* Szerszy przycisk na dłuższy opis */
+    gap: 8px;                
+    width: 350px;            
 }
 
 
@@ -120,7 +120,7 @@ body {
     margin-top: 200px;
     width: 100%;
     height: 400px;
-    flex-shrink: 0; /* Blokuje ściskanie przez Flexbox */
+    flex-shrink: 0; 
     background-color: #f5f5f7;
     display: flex;
     flex-direction: row;
@@ -179,8 +179,8 @@ body {
   align-items: center;
   column-gap: 12px;
   width: 100%;
-  max-width: 420px;      /* szerokość całego wiersza */
-  margin: 0 auto 12px;   /* wyśrodkowanie bloku */
+  max-width: 420px;      
+  margin: 0 auto 12px;   
 
 }
 
