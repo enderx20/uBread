@@ -6,7 +6,7 @@
 
 @font-face {
    font-family: 'SF Pro Display';
-  src: url('assets/SFPRODISPLAYREGULAR.OTF') format('opentype');
+  src: url('../assets/SFPRODISPLAYREGULAR.OTF') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;

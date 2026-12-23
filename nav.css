@@ -25,6 +25,10 @@
     cursor:pointer;
 }
 
+.nav-a image{
+    margin-bottom: 10px;
+}
+
 .shop-dropdown {
     position: relative;
     display: inline-block;
