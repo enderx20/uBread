@@ -136,8 +136,5 @@ summaryEl.textContent = text;
   addBtn.disabled = !(allSelected && boxFull);
 }
 
-addBtn.addEventListener('click', () => {
-  alert('Added: ' + summaryEl.textContent + ' for ' + priceEl.textContent);
-});
 
 updateSummary();   // ustawia stan początkowy (zablokowane plusy)

@@ -23,19 +23,52 @@
                 </div>
             </div>
             <a class="nav-a" href="index.html#learn">uBread®</a>
-            <a class="nav-a" href="uSpread-learn.html">uSpread®</a>
-            <a class="nav-a" href="uCheese-learn.html">uCheese®</a>
-            <a class="nav-a" href="uSlice-learn.html">uSlice®</a>
-            <a class="nav-a" href="explorer-bread-learn.html">Explorer’s Bread</a>
-            <a class="nav-a" href="uCheese-smoked-learn.html">uCheese® Smoked</a>
-            <a class="nav-a" href="caviar-learn.html">Caviar</a>
-            
+            <a class="nav-a" href="learn/uSpread.html">uSpread®</a>
+            <a class="nav-a" href="learn/uCheese.html">uCheese®</a>
+            <a class="nav-a" href="learn/uSlice.html">uSlice®</a>
+            <a class="nav-a" href="learn/explorer-bread.html">Explorer’s Bread</a>
+            <a class="nav-a" href="learn/uCheese-smoked.html">uCheese® Smoked</a>
+            <a class="nav-a" href="learn/caviar.html">Caviar</a>
+            <a class="nav-a" href="checkout.html">
+                <img src="assets/bag.png" width="20" height="20">
+            </a>
         </nav>        
     </section>
-    
     <main class="main">
-        <h1>Your bag total is:</h1>
+        <h1 style="margin-bottom: 50px;">Your bag total is <span data-cart="total"></span></h1>
+        
+        <p class="cart-empty" data-cart="empty">Your bag is empty.</p>
+        
+        <!-- Tu checkout.js wstawia produkty -->
+        <div class="cart-list" data-cart="list"></div>
+        
+        <div class="cart-summary">
+            <p>Items: <span data-cart="count">0</span></p>
+            <p class="cart-total">Total: <span data-cart="total"></span></p>
+            <button class="checkout-btn" data-cart="checkout">Checkout</button>
+        </div>
     </main>
+
+    <div class="order-overlay" hidden>
+        <div class="order-spinner"></div>
+        <p>Placing your order...</p>
+    </div>
+    <template id="cart-item-template">
+        <article class="cart-item">
+            <img class="cart-item-image" data-field="image">
+
+            <div class="cart-item-info">
+                <h2 data-field="name"></h2>
+                <p class="cart-item-price" data-field="price"></p>
+                <select class="cart-item-quantity" data-field="quantity" aria-label="Quantity"></select>
+                <button class="cart-item-remove" data-field="remove">Remove</button>
+            </div>
+            
+        </article>
+    </template>
     
 </body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="buy/cart.js"></script>
+<script src="checkout.js"></script>
 </html>
