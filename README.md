@@ -12,6 +12,10 @@ sourdough for $60.
 
 The webstite is styled to match Apple's website with product lineups and even the same font.
 
+# Setup
+
+Visit the website on this URL: https://enderx20.github.io/uBread/
+
 # Screenshots
 
 ![index](https://raw.githubusercontent.com/enderx20/uBread/refs/heads/master/Zrzut%20ekranu%202026-12-26%20205240.png)
